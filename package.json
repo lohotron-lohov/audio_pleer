@@ -1,0 +1,22 @@
+{
+  "name": "appelectron",
+  "version": "1.0.0",
+  "description": "My first app",
+  "license": "ISC",
+  "author": "pokemon",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "electron": "^40.1.0"
+  },
+  "dependencies": {
+    "audic": "^3.0.2",
+    "electron-store": "^11.0.2",
+    "get-audio-duration": "^4.0.1",
+    "pretty-ms": "^9.3.0"
+  }
+}

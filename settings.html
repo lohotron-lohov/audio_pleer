@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="stylesheet" href="stylesetting.css" />
+  </head>
+  <body>
+    <div class="glass-container">
+      <header>
+        <h2>Настройки</h2>
+      </header>
+
+      <div class="input-group">
+        <label>Путь к папке</label>
+        <div class="row">
+          <input
+            type="text"
+            placeholder="C:/path/to/folder..."
+            id="pathInput"
+          />
+          <button class="btn btn-blur" id="btn-path">Вставить</button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Ссылка</label>
+        <div class="row">
+          <input type="text" placeholder="https://example.com" id="urlInput" />
+          <input type="text" placeholder="1...100" id="NumInput" />
+          <button class="btn btn-danger" id="removePin">Удалить</button>
+          <button class="btn btn-blur" id="installnewpin">Установить</button>
+        </div>
+        <label id="instlabel" style="display: none"></label>
+        <div class="progress-container" style="display: none">
+          <div class="progress-fill" id="progress-install-fill"></div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <button class="btn btn-primary" id="btn-save">Закрыть</button>
+      </div>
+    </div>
+  </body>
+</html>

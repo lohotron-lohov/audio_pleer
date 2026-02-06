@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Glassmorphism Music App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-window" style="background: rgba(30, 30, 40, 0.9)">
+      <aside class="sidebar">
+        <div class="window-controls">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+
+        <nav class="nav-menu">
+          <div class="nav-item navoptions" id="usebut">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="white"
+              width="15"
+              class="svg-nav"
+            >
+              <path
+                fill-rule="evenodd"
+                d="
+    M8 2
+    L16 2
+    L22 8
+    L22 16
+    L16 22
+    L8 22
+    L2 16
+    L2 8
+    Z
+
+    M12 8
+    A4 4 0 1 0 12 16
+    A4 4 0 1 0 12 8
+  "
+              />
+            </svg>
+          </div>
+          <div class="nav-item navDay" id="usebut">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="white"
+              width="15"
+              class="svg-nav"
+            >
+              <circle cx="12" cy="12" r="5" />
+              <rect x="11" y="1" width="2" height="4" />
+              <rect x="11" y="19" width="2" height="4" />
+              <rect x="1" y="11" width="4" height="2" />
+              <rect x="19" y="11" width="4" height="2" />
+              <rect
+                x="4.2"
+                y="4.2"
+                width="2"
+                height="4"
+                transform="rotate(-45 5.2 6.2)"
+              />
+              <rect
+                x="17.8"
+                y="15.8"
+                width="2"
+                height="4"
+                transform="rotate(-45 18.8 17.8)"
+              />
+              <rect
+                x="15.8"
+                y="4.2"
+                width="4"
+                height="2"
+                transform="rotate(45 17.8 5.2)"
+              />
+              <rect
+                x="4.2"
+                y="17.8"
+                width="4"
+                height="2"
+                transform="rotate(45 6.2 18.8)"
+              />
+            </svg>
+          </div>
+          <div class="nav-item navNigh" id="usebut">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="white"
+              width="15"
+              class="svg-nav"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8z" />
+            </svg>
+          </div>
+          <div class="nav-item navCus" id="usebut">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="white"
+              width="15"
+              class="svg-nav"
+            >
+              <rect x="3" y="6" width="18" height="2" />
+              <rect x="3" y="11" width="18" height="2" />
+              <rect x="3" y="16" width="18" height="2" />
+              <circle cx="9" cy="7" r="3" />
+              <circle cx="15" cy="12" r="3" />
+              <circle cx="11" cy="17" r="3" />
+            </svg>
+          </div>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div class="top-bar">
+          <div class="search-placeholder">
+            <input
+              type="range"
+              class="glass-slider"
+              min="0"
+              max="100"
+              value="50"
+            />
+          </div>
+        </div>
+
+        <div class="now-playing" id="no1w-playing">
+          <div class="album-art-placeholder">
+            <div class="blur-bg"></div>
+
+            <!-- Основной контент -->
+            <div class="content" style="display: none !important">
+              <div class="album-art">
+                <img src="" alt="Album Cover" class="title-icon" />
+              </div>
+              <div class="info">
+                <h1 class="song-title"></h1>
+                <p class="artist-name"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-container">
+            <div class="time-skeleton" id="start">00:00</div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="time-skeleton" id="end">00:00</div>
+          </div>
+
+          <div class="controls">
+            <div class="btn-small btn-small-one" id="usebut">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                version="1.0"
+                width="17px"
+                height="17px"
+                viewBox="0 0 24.000000 24.000000"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <g
+                  transform="translate(0.000000,24.000000) scale(0.100000,-0.100000)"
+                  fill="#ffffff"
+                  stroke="none"
+                >
+                  <path
+                    d="M190 205 c11 -13 8 -15 -14 -15 -27 0 -36 -8 -85 -77 -17 -23 -40 -43 -53 -46 l-23 -4 23 -2 c23 -1 32 7 82 77 22 31 37 42 56 42 24 0 25 -2 13 -17 -11 -15 -9 -14 9 1 21 18 21 20 6 38 -20 22 -32 24 -14 3z"
+                  />
+                  <path
+                    d="M35 183 c11 -3 26 -10 33 -15 8 -7 12 -7 12 0 0 12 -25 22 -48 21 -13 -1 -12 -3 3 -6z"
+                  />
+                  <path
+                    d="M190 85 c10 -13 9 -15 -12 -15 -13 0 -29 5 -36 12 -8 8 -12 8 -12 1 0 -13 23 -23 52 -23 18 0 19 -2 7 -17 -11 -15 -9 -14 9 1 21 18 21 20 6 38 -20 22 -32 24 -14 3z"
+                  />
+                </g>
+              </svg>
+            </div>
+            <div class="btn-medium secback" id="usebut"></div>
+            <div class="btn-large play-btn" id="usebut"></div>
+            <div class="btn-medium secfront" id="usebut"></div>
+            <div class="btn-small btn-small-two" id="usebut">
+              <svg
+                fill="#ffffff"
+                width="17px"
+                height="17px"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="#ffffff"
+              >
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g
+                  id="SVGRepo_tracerCarrier"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></g>
+                <g id="SVGRepo_iconCarrier">
+                  <path
+                    d="M4.70710678,18 L6.85355339,20.1464466 C7.04881554,20.3417088 7.04881554,20.6582912 6.85355339,20.8535534 C6.65829124,21.0488155 6.34170876,21.0488155 6.14644661,20.8535534 L3.14644661,17.8535534 C2.95118446,17.6582912 2.95118446,17.3417088 3.14644661,17.1464466 L6.14644661,14.1464466 C6.34170876,13.9511845 6.65829124,13.9511845 6.85355339,14.1464466 C7.04881554,14.3417088 7.04881554,14.6582912 6.85355339,14.8535534 L4.70710678,17 L18.5,17 C19.3284271,17 20,16.3284271 20,15.5 L20,12.5 C20,12.2238576 20.2238576,12 20.5,12 C20.7761424,12 21,12.2238576 21,12.5 L21,15.5 C21,16.8807119 19.8807119,18 18.5,18 L4.70710678,18 Z M19.2928932,7 L17.1464466,4.85355339 C16.9511845,4.65829124 16.9511845,4.34170876 17.1464466,4.14644661 C17.3417088,3.95118446 17.6582912,3.95118446 17.8535534,4.14644661 L20.8535534,7.14644661 C21.0488155,7.34170876 21.0488155,7.65829124 20.8535534,7.85355339 L17.8535534,10.8535534 C17.6582912,11.0488155 17.3417088,11.0488155 17.1464466,10.8535534 C16.9511845,10.6582912 16.9511845,10.3417088 17.1464466,10.1464466 L19.2928932,8 L5.5,8 C4.67157288,8 4,8.67157288 4,9.5 L4,12.5 C4,12.7761424 3.77614237,13 3.5,13 C3.22385763,13 3,12.7761424 3,12.5 L3,9.5 C3,8.11928813 4.11928813,7 5.5,7 L19.2928932,7 Z"
+                  ></path>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="playlist-section" id="playlist-section-mus">
+          <div class="playlist-header-skeleton"></div>
+          <template id="musiclist">
+            <div class="track-row" id="track-row">
+              <div class="track-icon" id="iconmus">
+                <img
+                  id="musicIcon"
+                  src="./defaulte.jpg"
+                  style="width: 36px; height: 36px; border-radius: 6px"
+                />
+              </div>
+              <div class="track-info">
+                <div class="linelong" id="namemus"></div>
+                <div class="lineshort" id="timemus"></div>
+              </div>
+              <div class="track-action"></div>
+            </div>
+          </template>
+          <div class="track-row">
+            <div class="track-icon"></div>
+            <div class="track-info">
+              <div class="line long"></div>
+              <div class="line short"></div>
+            </div>
+            <div class="track-action"></div>
+          </div>
+
+          <div class="track-row">
+            <div class="track-icon"></div>
+            <div class="track-info">
+              <div class="line long"></div>
+              <div class="line short"></div>
+            </div>
+            <div class="track-action"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+  <script src="./renderer.js"></script>
+</html>

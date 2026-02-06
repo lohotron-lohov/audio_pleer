@@ -1,0 +1,637 @@
+/* --- Базовые настройки --- */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f0f13; /* Очень темный фон */
+  font-family: sans-serif;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* --- Декоративный фон (пятна) --- */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.blob-1 {
+  width: 400px;
+  height: 400px;
+  background: #4a00e0;
+  top: -50px;
+  left: -50px;
+}
+
+.blob-2 {
+  width: 350px;
+  height: 350px;
+  background: #8e2de2;
+  bottom: -50px;
+  right: -50px;
+}
+
+/* --- Окно приложения (Глассморфизм) --- */
+.app-window {
+  width: 380px; /* Книжный формат, меньше среднего */
+  height: 600px;
+  /* Полупрозрачный темный */
+  backdrop-filter: blur(20px) saturate(180%); /* Размытие фона под стеклом */
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 24px;
+  border: none; /* Тонкая рамка */
+  box-shadow: none /*0 25px 50px -12px rgba(0, 0, 0, 0.5)*/;
+  display: flex;
+  z-index: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Сайдбар (Левая панель) --- */
+.sidebar {
+  width: 70px; /* Узкая полоска */
+  background: rgba(255, 255, 255, 0.03);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  -webkit-app-region: drag;
+}
+
+/* Кнопки окна (Mac style) */
+.window-controls {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 40px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.red {
+  background: #ff5f56;
+  -webkit-app-region: no-drag;
+}
+.yellow {
+  background: #ffbd2e;
+  -webkit-app-region: no-drag;
+}
+.green {
+  background: #27c93f;
+  -webkit-app-region: no-drag;
+}
+
+/* Навигация (заглушки) */
+.nav-item {
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  margin-bottom: 25px;
+  transition: 0.3s;
+  display: flex; /* Превращает в flex-контейнер */
+  justify-content: center; /* Центрирует по горизонтали (основная ось) */
+  align-items: center;
+  -webkit-app-region: no-drag;
+}
+.nav-item.active {
+  background: var(--nav-active-back, #4facfe); /* Акцентный цвет */
+  box-shadow: var(--nav-active-shad, 0 0 10px rgba(79, 172, 254, 0.5));
+  -webkit-app-region: no-drag;
+}
+
+.svg-nav {
+  opacity: 0.3;
+}
+/* --- Основной контент --- */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 25px;
+}
+
+/* Поиск */
+.top-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+.search-placeholder {
+  display: flex; /* Включаем гибкий контейнер */
+  justify-content: center; /* Центрируем по горизонтали */
+  align-items: center;
+  width: 100%;
+  height: 30px;
+  display: flex; /* Включаем гибкий контейнер */
+  justify-content: center; /* Центрируем по горизонтали */
+  align-items: center;
+  background: transparent;
+  border-radius: 15px;
+  border: none;
+}
+
+/* Секция плеера */
+.now-playing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* Место для обложки */
+.album-art-placeholder {
+  width: 100%;
+  aspect-ratio: 16/10; /* Прямоугольник как на референсе */
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+/*background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.05)
+  );
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.02);
+
+ */
+
+/* Размытый фон */
+.blur-bg {
+  position: absolute;
+  top: -10%;
+  left: -10%; /* Чуть больше окна, чтобы не было пустых краев при блюре */
+  width: 120%;
+  height: 120%;
+  background: none;
+  filter: blur(4px) brightness(0.6); /* Затемнение и размытие */
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  padding: 16px;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album-art img {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  object-fit: cover;
+}
+
+.info {
+  color: white;
+  overflow: hidden;
+}
+
+.song-title {
+  margin: 0;
+  width: 100px;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); /* Тень для читабельности */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.artist-name {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  opacity: 0.8;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Прогресс бар */
+.progress-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.time-skeleton {
+  width: 30px;
+  height: 9px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: xx-small;
+  color: rgba(255, 255, 255, 0.5);
+}
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  margin: 0 10px;
+  position: relative;
+}
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--fill-bg, linear-gradient(90deg, #4facfe, #00f2fe));
+  border-radius: 3px;
+  box-shadow: var(--fill-shad, 0 0 10px rgba(0, 242, 254, 0.4));
+  transition: all 0.7s ease;
+}
+
+/* Контролы плеера */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.btn-small {
+  width: 26px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30%;
+  position: relative;
+}
+/*
+.btn-small:hover {
+  background: var(--btn-small-hover-back, #4facfe); 
+  box-shadow: var(--btn-small-hover-shad, 0 0 10px rgba(79, 172, 254, 0.5));
+}*/
+
+.btn-small-two {
+  width: 26px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30%;
+  box-shadow: none;
+  justify-content: center; /* Выравнивает элементы по горизонтали */
+  align-items: center;
+  display: flex;
+}
+/*
+.btn-small-two:hover {
+  background: var(--btn-two-back, #4facfe);
+  box-shadow: var(--btn-two-shad, 0 0 10px rgba(79, 172, 254, 0.5));
+}*/
+
+.btn-small-one {
+  width: 26px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 30%;
+  box-shadow: none;
+  justify-content: center; /* Выравнивает элементы по горизонтали */
+  align-items: center;
+  display: flex;
+}
+
+.btn-small-one:hover {
+  background: var(--btn-one-back, #4facfe); /* Акцентный цвет */
+  box-shadow: var(--btn-one-shad, 0 0 10px rgba(79, 172, 254, 0.5));
+}
+
+.btn-medium {
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer; /* Сделал круглыми для минимализма */
+}
+
+/* Треугольники используют прием с прозрачными границами */
+.secback::before,
+.secback::after {
+  content: "";
+  width: 0;
+  height: 0;
+  /* Размер стороны треугольника - 5px */
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  /* Цвет и направление стрелки (влево) */
+  border-right: 5px solid white;
+}
+
+/* Небольшой отступ между двумя стрелками */
+.secback::before {
+  margin-right: 1px;
+}
+
+/* Треугольники направлены вправо */
+.secfront::before,
+.secfront::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  /* Цвет и направление стрелки (вправо) */
+  border-left: 5px solid white;
+}
+
+/* Небольшой отступ между двумя стрелками */
+.secfront::before {
+  margin-right: 1px; /* Сдвигаем первый треугольник вправо, чтобы создать зазор */
+}
+
+.play-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.7s ease;
+}
+/* Треугольник Play внутри кнопки */
+.pause-btn::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 0 8px 14px;
+  border-color: transparent transparent transparent #fff;
+  margin-left: 4px;
+  transition: all 0.7s ease;
+}
+
+.pause-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.7s ease;
+}
+
+.play-btn::after {
+  content: "";
+  display: block;
+  width: 4px; /* Ширина одного столбика */
+  height: 16px; /* Высота столбиков (как 8px * 2) */
+  background-color: #fff; /* Цвет ваших столбиков */
+  /* Мы используем box-shadow, чтобы нарисовать второй столбик рядом */
+  box-shadow: 8px 0 0 #fff;
+  margin-right: 5px;
+  transition: all 0.7s ease;
+}
+
+/* Секция Плейлиста */
+.playlist-section {
+  width: 100%;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  overflow-y: auto;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+.playlist-header-skeleton {
+  width: 60px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+/* Строка трека */
+.track-row {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.track-row:hover {
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.05);
+  transform: scale(0.9);
+}
+.track-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  margin-right: 12px;
+}
+
+.track-info {
+  width: 180px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.line {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+.long {
+  width: 70%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lineshort {
+  font-size: 12px;
+  background: none;
+  color: rgb(255 255 255 / 37%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.linelong {
+  letter-spacing: 2px;
+  background: none;
+  /*color: rgba(255, 255, 255, 78%);*/
+  border-radius: 3px;
+  color: white;
+  font-size: small;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  font-family: sans-serif;
+  /* Текст в одну строку, чтобы он мог ехать */
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.linelong:hover {
+  /* Сдвиг на длину текста минус ширина блока */
+  /* Усиление "стеклянного" свечения при наведении */
+  width: auto;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+  animation: scroll-text 5s linear infinite alternate;
+}
+
+@keyframes scroll-text {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    /* Сдвигаем влево на разницу между длиной текста и шириной контейнера */
+    transform: translateX(calc(-100% + 180px));
+  }
+}
+
+.track-action {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+/*Анимация кнопок*/
+
+#usebut {
+  transition: all 0.3s ease !important;
+}
+
+#usebut:hover {
+  background: var(--use-hover-back, #4facfe) !important; /* Акцентный цвет */
+  box-shadow: var(
+    --use-hover-shad,
+    0 0 10px rgba(79, 172, 254, 0.5)
+  ) !important;
+  -webkit-app-region: no-drag;
+}
+
+#usebut:active {
+  background: var(--use-active-back, #4facfe) !important; /* Акцентный цвет */
+  box-shadow: var(
+    --use-active-shad,
+    0 0 10px rgba(79, 172, 254, 0.9)
+  ) !important;
+  -webkit-app-region: no-drag;
+}
+
+/*Анимация волны для показа текущего трека*/
+.wave-loader {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-radius: 8px;
+  transition: 0.2s;
+  position: relative;
+  overflow: hidden;
+
+  /* основной градиент */
+  background: var(
+    --wave-back,
+    linear-gradient(90deg, #2b6cff, #00c6ff, #2b6cff)
+  );
+}
+
+/* движущаяся волна */
+.wave-loader::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+
+  animation: waveMove 2.4s linear infinite;
+}
+
+@keyframes waveMove {
+  0% {
+    left: -40%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.glass-slider {
+  /* Сброс стандартных стилей браузера */
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  max-width: 300px;
+  height: 30px;
+  cursor: pointer;
+  outline: none;
+
+  /* Стили глассморфизма на основе вашего кода */
+  background: rgba(255, 255, 255, 0.1); /* Полупрозрачный белый */
+  backdrop-filter: blur(10px); /* Размытие заднего плана */
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Тонкая грань */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Стили для "бегунка" (кружка) в Chrome/Safari/Edge */
+.glass-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  transition: 0.3s ease-in-out;
+}
+
+.glass-slider::-webkit-slider-thumb:hover {
+  background: #fff;
+  transform: scale(1.1);
+}
+
+/* Стили для Firefox */
+.glass-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  border: none;
+}
